@@ -1,26 +1,14 @@
 <a href="https://shubham.imutechz.in">
   <picture>
-    <source media="(max-width: 640px)" srcset="assets/duet-phone.svg">
-    <img alt="Shubham Mallick, Kolkata. Founder of ImuTechz, maker of SAM Music, AI Developer intern at Potion Labs, B.Tech CSE (AI) at MAKAUT" src="assets/duet.svg" width="100%">
+    <source media="(max-width: 640px)" srcset="assets/title-phone.svg">
+    <img alt="Shubham Mallick, founder of ImuTechz and SAM Music" src="assets/title.svg" width="100%">
   </picture>
 </a>
 
-<picture>
-  <source media="(max-width: 640px)" srcset="assets/what-phone.svg">
-  <img alt="What I do: backend (FastAPI services), AI systems (RAG and LLM products), local-first AI, and building ImuTechz in the open" src="assets/what.svg" width="100%">
-</picture>
+I build AI systems and the backends under them, from Kolkata. Now an AI Developer intern at Potion Labs, and studying B.Tech CSE (AI) at MAKAUT.
 
-<p align="center">
-  <a href="https://imutechz.in"><img alt="imutechz.in" src="assets/link-imutechz.svg" height="38"></a>
-  <a href="https://sam.imutechz.in"><img alt="SAM Music" src="assets/link-sam.svg" height="38"></a>
-  <a href="https://github.com/shubham001312/imurun"><img alt="IMURUN" src="assets/link-imurun.svg" height="38"></a>
-  <a href="https://github.com/shubham001312/learnify"><img alt="Learnify" src="assets/link-learnify.svg" height="38"></a>
-  <a href="https://imutechz.in/founder"><img alt="Founder page" src="assets/link-founder.svg" height="38"></a>
-</p>
-<p align="center">
-  <a href="https://shubham.imutechz.in"><img alt="Portfolio" src="assets/link-portfolio.svg" height="38"></a>
-  <a href="https://www.linkedin.com/in/shubham-mallick-engineer"><img alt="LinkedIn" src="assets/link-linkedin.svg" height="38"></a>
-  <a href="https://www.instagram.com/imutechz/"><img alt="Instagram" src="assets/link-instagram.svg" height="38"></a>
-  <a href="https://www.youtube.com/@ImuTechz"><img alt="YouTube" src="assets/link-youtube.svg" height="38"></a>
-  <a href="mailto:founder@imutechz.in"><img alt="founder@imutechz.in" src="assets/link-mail.svg" height="38"></a>
-</p>
+**[SAM Music](https://sam.imutechz.in)**: a free music app, and one song on two phones at the same moment<br>
+**[ImuTechz](https://imutechz.in)**: a store of open-source agent skills and AI tools<br>
+**[IMURUN](https://github.com/shubham001312/imurun)**: a coding agent that runs on your own machine
+
+[Portfolio](https://shubham.imutechz.in) · [LinkedIn](https://www.linkedin.com/in/shubham-mallick-engineer) · [Instagram](https://www.instagram.com/imutechz/) · [YouTube](https://www.youtube.com/@ImuTechz) · [founder@imutechz.in](mailto:founder@imutechz.in)
