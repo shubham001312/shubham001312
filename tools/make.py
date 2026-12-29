@@ -91,5 +91,54 @@ def title(phone):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{label}"><title>{label}</title><defs>{defs}</defs><g clip-path="url(#card)">{inside}</g></svg>'
 
 
+# ---- under the title: one long cloth, cut into links. The cuts are not seen, for nothing stands between two pictures.
+ICONS = {"portfolio": "M-15 -5V-15H15V-5M-19 -5H19V17H-19ZM0 3V9", "linkedin": "M-15 -4V17M-15 -15V-14.5M-4 17V-4M-4 5C-4 -7 14 -7 14 5V17", "instagram": "M-9 -17H9A8 8 0 0 1 17 -9V9A8 8 0 0 1 9 17H-9A8 8 0 0 1 -17 9V-9A8 8 0 0 1 -9 -17ZM-8 0A8 8 0 1 0 8 0A8 8 0 1 0 -8 0M10 -10V-9.6", "youtube": "M-12 -14H12A8 8 0 0 1 20 -6V6A8 8 0 0 1 12 14H-12A8 8 0 0 1 -20 6V-6A8 8 0 0 1 -12 -14ZM-5 -6L6 0L-5 6Z", "mail": "M-19 -13H19V13H-19ZM-19 -13L0 3L19 -13"}
+ROWS = [("sam", "SAM Music", ["A free music app. One song", "on two phones, at the same moment"]), ("imutechz", "ImuTechz", ["A store of open-source", "agent skills and AI tools"]), ("imurun", "IMURUN", ["A coding agent that runs", "on your own machine"])]
+SMALL = [("portfolio", "Portfolio"), ("linkedin", "LinkedIn"), ("instagram", "Instagram"), ("youtube", "YouTube"), ("mail", "Email")]
+
+
+def sign(kind, x, y):
+    """One small thing that lives in each row."""
+    chalk = 'fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"'
+    if kind == "sam":                                                          # the song
+        return "".join(f'<path {chalk} d="M{x + 19 * i} {y - a}V{y + a}">{anim("d", [f"M{x + 19 * i} {y - q}V{y + q}" for q in (a, 34 - a, a * .5 + 5, 38 - a * .7, a)], 1.3 + .17 * i)}</path>' for i, a in enumerate((8, 22, 31, 17, 26, 10)))
+    if kind == "imutechz":                                                     # it lands on your computer
+        return f'<path {chalk} d="M{x + 12} {y + 16}V{y + 32}H{x + 84}V{y + 16}"/><g><animateTransform attributeName="transform" type="translate" values="0 -9;0 7;0 -9" dur="2.4s" calcMode="spline" keySplines=".5 0 .3 1;.5 0 .3 1" repeatCount="indefinite"/><path {chalk} d="M{x + 48} {y - 30}V{y + 10}M{x + 32} {y - 6}L{x + 48} {y + 10}L{x + 64} {y - 6}"/></g>'
+    return f'<path {chalk} d="M{x + 8} {y - 22}L{x + 32} {y}L{x + 8} {y + 22}"/><path {chalk} d="M{x + 48} {y + 24}H{x + 84}">{anim("opacity", ["1", "0"], 1.1, "calcMode=" + chr(34) + "discrete" + chr(34))}</path>'
+
+
+def piece(w, h, pic, inside, label, first=False, last="", late=0.0, ox=0, oy=0):
+    r = 40 if w == 720 or last else 34; r = r if first or last else 0
+    shape = f"M0 0H{w}V{h}H0Z"
+    if first: shape = f"M0 {h}V{r}Q0 0 {r} 0H{w - r}Q{w} 0 {w} {r}V{h}Z"
+    if last == "left": shape = f"M0 0H{w}V{h}H{r}Q0 {h} 0 {h - r}Z"
+    if last == "right": shape = f"M0 0H{w}V{h - r}Q{w} {h} {w - r} {h}H0Z"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{label}"><title>{label}</title><defs><clipPath id="card"><path d="{shape}"/></clipPath>'
+            f'<pattern id="gr" width="220" height="220" patternUnits="userSpaceOnUse" x="{-ox % 220}" y="{-oy % 220}"><image width="220" height="220" href="{FILM["grain"]}"/></pattern>'
+            f'<filter id="rack" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="0"><animate attributeName="stdDeviation" values="16;16;0" keyTimes="0;{late:.2f};1" calcMode="spline" keySplines="0 0 1 1;.2 .7 .2 1" dur="2.6s"/></feGaussianBlur></filter></defs>'
+            f'<g clip-path="url(#card)"><image width="{w}" height="{h}" preserveAspectRatio="none" href="{pic}"/><rect width="{w}" height="{h}" fill="#0a0508" fill-opacity=".2"/><g filter="url(#rack)">{inside}</g><g opacity=".42" style="mix-blend-mode:overlay"><rect width="{w}" height="{h}" fill="url(#gr)"/></g></g></svg>')
+
+
+def below(phone):
+    w = 720 if phone else 1200; top, row, end = (456, 214, 150) if phone else (290, 164, 132); pics = FILM["cloth-tall" if phone else "cloth-wide"]; out = {}
+    put = lambda d, a=1: f'<path d="{d}" fill="#fff" fill-opacity="{a}"/>'
+    hair = lambda y, a=0, b=w: f'<path d="M{a} {y}H{b}" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>'
+    if phone: words = "".join(put(text(s, 54, 106 + 64 * i, 54, gap=-1)) for i, s in enumerate(("I build AI systems", "and the backends under", "them, from Kolkata."))) + put(text("AI Developer intern at Potion Labs", 54, 338, 33, 450), .94) + put(text("B.Tech CSE (AI) at MAKAUT", 54, 384, 33, 450), .94)
+    else: words = put(text("I build AI systems and the backends", 62, 104, 58, gap=-1)) + put(text("under them, from Kolkata.", 62, 172, 58, gap=-1)) + put(text("AI Developer intern at Potion Labs. Studying B.Tech CSE (AI) at MAKAUT.", 64, 236, 28, 450), .94)
+    out["about"] = piece(w, top, pics[0], words, "I build AI systems and the backends under them, from Kolkata. AI Developer intern at Potion Labs, studying B.Tech CSE (AI) at MAKAUT.", first=True)
+    for i, (k, name, about) in enumerate(ROWS):
+        y = top + i * row
+        if phone: inside = hair(1, 54, w - 54) + put(text(name, 54, 82, 58, gap=-1)) + "".join(put(text(a, 54, 132 + 40 * j, 32, 450), .94) for j, a in enumerate(about)) + sign(k, 566, 66)
+        else: inside = hair(1, 62, w - 62) + put(text(name, 62, 106, 66, gap=-1)) + "".join(put(text(a, 500, 74 + 38 * j, 28, 450), .94) for j, a in enumerate(about)) + sign(k, 1036, row // 2 + 2)
+        out[k] = piece(w, row, pics[1 + i], inside, f"{name}: {' '.join(about)}", late=.1 + .1 * i, oy=y)
+    cell = w // 5
+    for i, (k, name) in enumerate(SMALL):
+        inside = hair(1, 54 if phone and not i else 62 if not i else 0, cell - (54 if phone else 62) if i == 4 else cell) + f'<path transform="translate({cell / 2} {58 if phone else 50}) scale({1.1 if phone else .95})" d="{ICONS[k]}" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>' + put(text(name, cell / 2, 116 if phone else 102, 26 if phone else 23, 640, "middle"))
+        out[k] = piece(cell, end, pics[4 + i], inside, name, last={0: "left", 4: "right"}.get(i, ""), late=.4, ox=cell * i, oy=top + 3 * row)
+    return out
+
+
+for phone in (False, True):
+    for k, s in below(phone).items(): (OUT / f"{k}{'-phone' if phone else ''}.svg").write_text(s, encoding="utf-8")
 for name, phone in (("title", False), ("title-phone", True)):
     s = title(phone); (OUT / f"{name}.svg").write_text(s, encoding="utf-8"); print(name, len(s) // 1024, "KB")
